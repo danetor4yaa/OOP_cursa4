@@ -1,4 +1,4 @@
-QT += core gui widgets
+QT += core gui widgets sql
 
 CONFIG += c++17
 CONFIG -= app_bundle
@@ -16,6 +16,7 @@ SOURCES += \
     src/core/PhoneBook.cpp \
     src/validation/Validator.cpp \
     src/storage/FileStorage.cpp \
+    src/storage/DatabaseStorage.cpp \
     src/utils/StringUtils.cpp \
     src/gui/MainWindow.cpp \
     src/gui/ContactDialog.cpp
@@ -25,7 +26,9 @@ HEADERS += \
     src/core/Contact.h \
     src/core/PhoneBook.h \
     src/validation/Validator.h \
+    src/storage/IStorage.h \
     src/storage/FileStorage.h \
+    src/storage/DatabaseStorage.h \
     src/utils/StringUtils.h \
     src/gui/MainWindow.h \
     src/gui/ContactDialog.h

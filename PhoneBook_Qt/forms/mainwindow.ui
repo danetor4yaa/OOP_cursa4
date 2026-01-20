@@ -76,6 +76,21 @@
          </item>
          <item>
           <property name="text">
+           <string>Middle Name</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Address</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Birth Date</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
            <string>Email</string>
           </property>
          </item>

@@ -2,13 +2,13 @@
 #include "core/Contact.h"
 #include <QFile>
 #include <QTextStream>
+#include <QTextCodec>
 #include <QDir>
 #include <QDebug>
-#include <QMessageBox>
 
 FileStorage::FileStorage(const std::string& filename) 
     : filename(filename) {
-    
+
     // Проверяем существование папки data
     QDir dir;
     QString dataDir = QString::fromStdString(filename).section('/', 0, -2);
@@ -22,27 +22,28 @@ bool FileStorage::save(const std::vector<Contact>& contacts) {
     if (QFile::exists(QString::fromStdString(filename))) {
         createBackup();
     }
-    
+
     QFile file(QString::fromStdString(filename));
     if (!file.open(QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate)) {
         qDebug() << "Error: Could not open file for writing:" << file.errorString();
         return false;
     }
-    
+
     QTextStream out(&file);
-    out.setCodec("UTF-8");  // Qt 5 использует setCodec вместо setEncoding
-    
+    // Для Qt 5.12 используем setCodec
+    out.setCodec(QTextCodec::codecForName("UTF-8"));
+
     for (const auto& contact : contacts) {
         out << QString::fromStdString(contact.toString()) << "\n";
     }
-    
+
     file.close();
     return true;
 }
 
 std::vector<Contact> FileStorage::load() {
     std::vector<Contact> contacts;
-    
+
     QFile file(QString::fromStdString(filename));
     if (!file.exists()) {
         qDebug() << "File not found, will create new:" << filename.c_str();
@@ -53,15 +54,16 @@ std::vector<Contact> FileStorage::load() {
         file.close();
         return contacts;
     }
-    
+
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
         qDebug() << "Error opening file:" << file.errorString();
         return contacts;
     }
-    
+
     QTextStream in(&file);
-    in.setCodec("UTF-8");  // Qt 5 использует setCodec
-    
+    // Для Qt 5.12 используем setCodec
+    in.setCodec(QTextCodec::codecForName("UTF-8"));
+
     int lineNumber = 0;
     while (!in.atEnd()) {
         lineNumber++;
@@ -79,7 +81,7 @@ std::vector<Contact> FileStorage::load() {
             }
         }
     }
-    
+
     file.close();
     qDebug() << "Loaded" << contacts.size() << "contacts from" << filename.c_str();
     return contacts;
@@ -97,10 +99,10 @@ bool FileStorage::createBackup() {
         qDebug() << "No file to backup:" << filename.c_str();
         return true; // Нет файла для backup
     }
-    
+
     QString backupFile = QString::fromStdString(filename) + ".backup";
     QFile dest(backupFile);
-    
+
     // Удаляем старый backup если существует
     if (dest.exists()) {
         if (!dest.remove()) {
@@ -108,13 +110,13 @@ bool FileStorage::createBackup() {
             return false;
         }
     }
-    
+
     // Копируем файл
     if (!source.copy(backupFile)) {
         qDebug() << "Failed to create backup:" << source.errorString();
         return false;
     }
-    
+
     qDebug() << "Backup created:" << backupFile;
     return true;
 }
@@ -126,7 +128,7 @@ bool FileStorage::restoreFromBackup() {
         qDebug() << "Backup file not found:" << backupFile;
         return false;
     }
-    
+
     QFile dest(QString::fromStdString(filename));
     if (dest.exists()) {
         if (!dest.remove()) {
@@ -134,12 +136,12 @@ bool FileStorage::restoreFromBackup() {
             return false;
         }
     }
-    
+
     if (!source.copy(QString::fromStdString(filename))) {
         qDebug() << "Failed to restore from backup:" << source.errorString();
         return false;
     }
-    
+
     qDebug() << "Restored from backup:" << backupFile;
     return true;
 }

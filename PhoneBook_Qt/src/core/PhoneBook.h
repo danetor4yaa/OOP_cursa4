@@ -20,6 +20,9 @@ public:
     std::vector<Contact> searchByField(const std::string& field, const std::string& query) const;
     void sortByFirstName();
     void sortByLastName();
+    void sortByMiddleName();
+    void sortByAddress();
+    void sortByBirthDate();
     void sortByEmail();
     
     //геттеры

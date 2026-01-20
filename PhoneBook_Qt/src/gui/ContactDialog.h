@@ -14,14 +14,14 @@ class ContactDialog : public QDialog {
 public:
     explicit ContactDialog(QWidget *parent = nullptr, const Contact& contact = Contact());
     ~ContactDialog();
-    
+
     Contact getContact() const;
 
 private slots:
     void onAddPhone();
     void onRemovePhone();
     void validateInput();
-    void onOkClicked();  // Новый слот для обработки нажатия OK
+    void onOkClicked();
 
 private:
     Ui::ContactDialog *ui;
@@ -29,8 +29,7 @@ private:
     void setupUi();
     void fillForm(const Contact& contact);
     Contact collectData() const;
-    bool validateForm() const;
-    QString validateFormDetailed();
+    QString validateForm();  //объединенная функция валидации
 };
 
 #endif

@@ -63,6 +63,27 @@ void PhoneBook::sortByLastName() {
         });
 }
 
+void PhoneBook::sortByMiddleName() {
+    std::sort(contacts.begin(), contacts.end(),
+        [](const Contact& a, const Contact& b) {
+            return a.getMiddleName() < b.getMiddleName();
+        });
+}
+
+void PhoneBook::sortByAddress() {
+    std::sort(contacts.begin(), contacts.end(),
+        [](const Contact& a, const Contact& b) {
+            return a.getAddress() < b.getAddress();
+        });
+}
+
+void PhoneBook::sortByBirthDate() {
+    std::sort(contacts.begin(), contacts.end(),
+        [](const Contact& a, const Contact& b) {
+            return a.getBirthDate() < b.getBirthDate();
+        });
+}
+
 void PhoneBook::sortByEmail() {
     std::sort(contacts.begin(), contacts.end(),
         [](const Contact& a, const Contact& b) {

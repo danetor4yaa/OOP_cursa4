@@ -7,12 +7,18 @@
 #include <QLineEdit>
 #include <QComboBox>
 #include <QDateEdit>
-#include "../core/PhoneBook.h"
-#include "../storage/FileStorage.h"
+#include "core/PhoneBook.h"
+#include "storage/IStorage.h"
+#include <memory>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
 QT_END_NAMESPACE
+
+enum class StorageType {
+    FILE,
+    DATABASE
+};
 
 class MainWindow : public QMainWindow {
     Q_OBJECT
@@ -29,14 +35,20 @@ private slots:
     void onSortChanged(int index);
     void onTableDoubleClick(const QModelIndex &index);
     void refreshTable();
+    void onStorageTypeChanged();
+    void onDatabaseSettings();
 
 private:
     Ui::MainWindow *ui;
     PhoneBook phoneBook;
-    std::unique_ptr<FileStorage> storage;
+    std::unique_ptr<IStorage> storage;
+    StorageType currentStorageType;
+    
     void setupTable();
     void loadContacts();
     void saveContacts();
+    void switchStorage(StorageType type);
+    void setupStorageSelector();
 };
 
 #endif
